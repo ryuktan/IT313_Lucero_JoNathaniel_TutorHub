@@ -1,11 +1,20 @@
 # IT313_Lucero_JoNathaniel_TutorHub
 
+<<<<<<< HEAD
 TutorHub is a campus peer tutoring app where a student can sign in, browse and search peer tutoring sessions, book a session with a short form, check in within 200 meters of the room, set a local reminder, and manage a profile photo.
 
 - **Course:** IT 313 – Mobile Programming
 - **Campus:** USTP CDO Campus
 - **Name:** Jo Nathaniel Lucero
 - **Navigation choice:** React Navigation 7 (native stack + bottom tabs). `App.tsx` holds only the providers and the root navigator.
+=======
+TutorHub is a campus peer tutoring app where a student can sign in, browse and search peer tutoring sessions, book a session with a short form, check in within 200 meters of the room, set a reminder, and manage a profile photo.
+
+- **Course:** IT 313 – Mobile Programming
+- **Campus:** USTP CDO Campus
+- **Student:** Jo Nathaniel Lucero
+- **Navigation choice:** React Navigation 7 (native stack + bottom tabs). `App.tsx` holds only providers and the root navigator.
+>>>>>>> 39e7331ffce9ccdae186897f0daec55c1e625a0e
 
 ---
 
@@ -20,7 +29,7 @@ TutorHub is a campus peer tutoring app where a student can sign in, browse and s
 ### Session Details for a booked session (Check in, Remind me, Cancel booking)
 ![Session Details](screenshots/details.png)
 
-### My Bookings grouped by weekday (SectionList – F22 enhancement)
+### My Bookings grouped by weekday
 ![My Bookings](screenshots/bookings.png)
 
 ---
@@ -75,6 +84,7 @@ RootNavigator
     │   └── BookSession: { sessionId: number } (modal)
     ├── Bookings tab → MyBookings
     └── Profile tab → Profile
+<<<<<<< HEAD
 
 ```
 
@@ -176,3 +186,5 @@ SQL is in `supabase/schema.sql`:
 ## GitHub repository
 
 https://github.com/ryuktan/IT313_Lucero_JoNathaniel_TutorHub
+=======
+>>>>>>> 39e7331ffce9ccdae186897f0daec55c1e625a0e
