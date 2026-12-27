@@ -60,6 +60,7 @@ export function ProfileScreen() {
     setError(null);
     setLoggingOut(true);
     try {
+      setPhotoUri(null);
       await signOut();
     } catch (err) {
       setError(errorMessage(err, 'Could not log out. Please try again.'));

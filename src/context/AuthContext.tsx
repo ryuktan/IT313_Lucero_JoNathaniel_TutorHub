@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type PropsWithChildren } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '@/services/supabase';
+import { queryClient } from '@/services/queryClient';
 
 type AuthValue = {
   session: Session | null;
@@ -22,7 +23,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
       setLoading(false);
     });
 
-    const { data: subscription } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    const { data: subscription } = supabase.auth.onAuthStateChange((event, nextSession) => {
+      if (event === 'SIGNED_OUT' || event === 'SIGNED_IN') {
+        queryClient.clear();
+      }
       setSession(nextSession);
       setLoading(false);
     });
