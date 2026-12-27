@@ -4,7 +4,7 @@ TutorHub is a campus peer tutoring app where a student can sign in, browse and s
 
 - **Course:** IT 313 – Mobile Programming
 - **Campus:** USTP CDO Campus
-- **Name:** Ethan Lucero
+- **Name:** Jo Nathaniel Lucero
 - **Navigation choice:** React Navigation 7 (native stack + bottom tabs). `App.tsx` holds only providers and the root navigator.
 
 ---
