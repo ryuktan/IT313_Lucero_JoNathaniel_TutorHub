@@ -1,46 +1,33 @@
-import { supabase, friendlyDbError } from './supabase';
-import type { Booking } from '@/types/tutoring';
+import type { Session } from '@supabase/supabase-js';
+import { supabase } from './supabase';
 
-export class DuplicateBookingError extends Error {
-  constructor() {
-    super('You already booked this session.');
-    this.name = 'DuplicateBookingError';
+function friendlyAuthError(message: string): string {
+  const text = message.toLowerCase();
+  if (text.includes('invalid login credentials')) return 'Wrong email or password.';
+  if (text.includes('user already registered')) return 'That email is already registered. Try logging in.';
+  if (text.includes('email not confirmed')) return 'Please confirm your email first, then log in.';
+  if (text.includes('password should be at least')) return 'Your password needs at least 6 characters.';
+  if (text.includes('unable to validate email')) return 'Please enter a valid email address.';
+  if (/network|fetch|offline|timeout/.test(text)) {
+    return 'You appear to be offline. Check your connection and try again.';
   }
+  return 'Something went wrong. Please try again.';
 }
 
-export async function fetchBookings(): Promise<Booking[]> {
-  const { data, error } = await supabase.from('bookings').select('*').order('created_at', { ascending: true });
-  if (error) throw new Error(friendlyDbError(error.message, 'Could not load your bookings.'));
-  return (data ?? []) as Booking[];
+export async function signIn(email: string, password: string): Promise<Session> {
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) throw new Error(friendlyAuthError(error.message));
+  if (!data.session) throw new Error('Something went wrong. Please try again.');
+  return data.session;
 }
 
-export type CreateBookingInput = {
-  session_id: number;
-  student_id: string;
-  topic: string;
-};
-
-export async function createBooking(input: CreateBookingInput): Promise<Booking> {
-  const { data, error } = await supabase.from('bookings').insert(input).select().single();
-  if (error) {
-    if (error.code === '23505') throw new DuplicateBookingError();
-    throw new Error(friendlyDbError(error.message, 'Could not save your booking. Please try again.'));
-  }
-  return data as Booking;
+export async function signUp(email: string, password: string): Promise<Session | null> {
+  const { data, error } = await supabase.auth.signUp({ email, password });
+  if (error) throw new Error(friendlyAuthError(error.message));
+  return data.session;
 }
 
-export async function deleteBooking(bookingId: number): Promise<void> {
-  const { error } = await supabase.from('bookings').delete().eq('id', bookingId);
-  if (error) throw new Error(friendlyDbError(error.message, 'Could not cancel the booking. Please try again.'));
-}
-
-export async function updateCheckIn(bookingId: number): Promise<Booking> {
-  const { data, error } = await supabase
-    .from('bookings')
-    .update({ checked_in: true })
-    .eq('id', bookingId)
-    .select()
-    .single();
-  if (error) throw new Error(friendlyDbError(error.message, 'Could not check you in. Please try again.'));
-  return data as Booking;
+export async function signOut(): Promise<void> {
+  const { error } = await supabase.auth.signOut();
+  if (error) throw new Error(friendlyAuthError(error.message));
 }

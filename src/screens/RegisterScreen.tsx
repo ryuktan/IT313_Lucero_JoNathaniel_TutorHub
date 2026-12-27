@@ -12,7 +12,7 @@ type Props = NativeStackScreenProps<AuthStackParamList, 'Register'>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function RegisterScreen({ navigation }: Props) {
+export function RegisterScreen(_props: Props) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -35,7 +35,7 @@ export function RegisterScreen({ navigation }: Props) {
 
     setSubmitting(true);
     try {
-      const session = await signUp(email.tri ().toLowerCase(), password);
+      const session = await signUp(email.trim().toLowerCase(), password);
       if (!session) {
         setFormError('Check your email to confirm your account, then log in.');
       }

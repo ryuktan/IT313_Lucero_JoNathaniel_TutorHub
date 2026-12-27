@@ -19,18 +19,22 @@ const session: TutorSession = {
 };
 
 describe('SessionCard', () => {
-  test('renders subject, category/schedule, and description', () => {
-    render(<SessionCard session={session} onPress={jest.fn()} />);
+  test('renders subject, category/schedule, and description', async () => {
+    await render(<SessionCard session={session} onPress={jest.fn()} />);
+
     expect(screen.getByText('Data Structures')).toBeTruthy();
     expect(screen.getByText('Programming · Mon 3:00 PM')).toBeTruthy();
     expect(screen.getByText(/Linked lists/)).toBeTruthy();
   });
 
-  test('shows Booked badge and calls onPress when tapped', () => {
+  test('shows Booked badge and calls onPress when tapped', async () => {
     const onPress = jest.fn();
-    render(<SessionCard session={session} booked onPress={onPress} />);
+    await render(<SessionCard session={session} booked onPress={onPress} />);
+
     expect(screen.getByText('Booked')).toBeTruthy();
-    fireEvent.press(screen.getByText('Data Structures'));
+
+    await fireEvent.press(screen.getByText('Data Structures'));
+
     expect(onPress).toHaveBeenCalledWith(session);
   });
 });
