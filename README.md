@@ -1,4 +1,4 @@
-# IT313_Lucero_Ethan_TutorHub
+# IT313_Lucero_JoNathaniel_TutorHub
 
 TutorHub is a campus peer tutoring app where a student can sign in, browse and search tutoring sessions, book a session with a short form, check in within 200 meters of the room, set a reminder, and manage a profile photo.
 
