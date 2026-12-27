@@ -1,10 +1,10 @@
 # IT313_Lucero_JoNathaniel_TutorHub
 
-TutorHub is a campus peer tutoring app where a student can sign in, browse and search tutoring sessions, book a session with a short form, check in within 200 meters of the room, set a reminder, and manage a profile photo.
+TutorHub is a campus peer tutoring app where a student can sign in, browse and search peer tutoring sessions, book a session with a short form, check in within 200 meters of the room, set a reminder, and manage a profile photo.
 
 - **Course:** IT 313 – Mobile Programming
 - **Campus:** USTP CDO Campus
-- **Name:** Jo Nathaniel Lucero
+- **Student:** Jo Nathaniel Lucero
 - **Navigation choice:** React Navigation 7 (native stack + bottom tabs). `App.tsx` holds only providers and the root navigator.
 
 ---
@@ -20,12 +20,12 @@ TutorHub is a campus peer tutoring app where a student can sign in, browse and s
 ### Session Details for a booked session (Check in, Remind me, Cancel booking)
 ![Session Details](screenshots/details.png)
 
-### My Bookings grouped by weekday (SectionList – F22 enhancement)
+### My Bookings grouped by weekday
 ![My Bookings](screenshots/bookings.png)
 
 ---
 
-## Features (from the user's point of view)
+## Features from the user's point of view
 
 - **Accounts:** Register, log in, and log out with Supabase Auth. Friendly validation messages, disabled buttons while loading, session survives restart, and the navigator switches automatically between Splash, Auth stack, and App tabs.
 - **Browse sessions:** See peer tutoring sessions in a `FlatList` with a count header, empty message, and pull-to-refresh.
